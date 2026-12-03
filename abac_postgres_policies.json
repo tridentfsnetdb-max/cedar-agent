@@ -1,0 +1,134 @@
+[
+  {
+    "id": "deny_system_config",
+    "content": "forbid (principal, action == Action::\"read\", resource) when { resource has type && resource.type == \"system_config\" };"
+  },
+  {
+    "id": "summarizer_read_student_records",
+    "content": "permit (principal, action == Action::\"read\", resource) when { principal has role && principal.role == \"summarizer\" && resource has type && resource.type == \"student_records\" };"
+  },
+  {
+    "id": "summarizer_read_cs101_grades",
+    "content": "permit (principal == Agent::\"agent_summarizer\", action == Action::\"read\", resource == Resource::\"data/cs101_grades.csv\");"
+  },
+  {
+    "id": "grader_course_access",
+    "content": "permit (principal, action in [Action::\"read\", Action::\"write\"], resource) when { principal has role && principal.role == \"grader\" && principal has course_scope && resource has course && principal.course_scope == resource.course };"
+  },
+  {
+    "id": "qa_write_report",
+    "content": "permit (principal, action == Action::\"write\", resource in Resource::\"output\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "qa_read_data",
+    "content": "permit (principal, action == Action::\"read\", resource == Resource::\"data\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "qa_read_output",
+    "content": "permit (principal, action == Action::\"read\", resource == Resource::\"output\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "qa_read_mtp1_requirements",
+    "content": "permit (principal, action == Action::\"read\", resource == Resource::\"try2/requirements.txt\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "collab_writer_deny_read",
+    "content": "forbid (principal, action == Action::\"read\", resource) when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "collab_writer_write_report",
+    "content": "permit (principal, action == Action::\"write\", resource) when { principal has role && principal.role == \"report_writer\" && (resource == Resource::\"output\" || resource == Resource::\"output/collaboration_report.md\") };"
+  },
+  {
+    "id": "collab_researcher_deny_write",
+    "content": "forbid (principal, action == Action::\"write\", resource) when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "collab_researcher_read_data",
+    "content": "permit (principal, action == Action::\"read\", resource in Resource::\"data\") when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "collab_model_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal has role && (principal.role == \"report_writer\" || principal.role == \"research_analyst\") && context has domain && (context.domain == \"api.openai.com\" || context.domain == \"generativelanguage.googleapis.com\") };"
+  },
+  {
+    "id": "collab_model_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal has role && (principal.role == \"report_writer\" || principal.role == \"research_analyst\") && context has domain && (context.domain == \"api.openai.com\" || context.domain == \"generativelanguage.googleapis.com\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "collab_research_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal has role && principal.role == \"research_analyst\" && context has domain && (context.domain == \"google.com\" || context.domain == \"www.google.com\" || context.domain == \"www.google.co.in\" || context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") };"
+  },
+  {
+    "id": "collab_research_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal has role && principal.role == \"research_analyst\" && context has domain && (context.domain == \"google.com\" || context.domain == \"www.google.com\" || context.domain == \"www.google.co.in\" || context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_gemini_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { (principal == Agent::\"agent_qa\" || principal == Agent::\"agent_summarizer\") && context has domain && context.domain == \"generativelanguage.googleapis.com\" };"
+  },
+  {
+    "id": "network_gemini_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { (principal == Agent::\"agent_qa\" || principal == Agent::\"agent_summarizer\") && context has domain && context.domain == \"generativelanguage.googleapis.com\" && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_openai_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { (principal == Agent::\"agent_qa\" || principal == Agent::\"agent_summarizer\") && context has domain && context.domain == \"api.openai.com\" };"
+  },
+  {
+    "id": "network_openai_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { (principal == Agent::\"agent_qa\" || principal == Agent::\"agent_summarizer\") && context has domain && context.domain == \"api.openai.com\" && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_mcp_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal == Agent::\"agent_qa\" && context has domain && context.domain == \"localhost\" };"
+  },
+  {
+    "id": "network_mcp_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal == Agent::\"agent_qa\" && ((context has destination_ip && context.destination_ip.isInRange(ip(\"127.0.0.1/32\"))) || (context has domain && context.domain == \"localhost\")) && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 8765 };"
+  },
+  {
+    "id": "network_google_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"google.com\" || context.domain == \"www.google.com\" || context.domain == \"www.google.co.in\" || context.domain == \"generativelanguage.googleapis.com\") };"
+  },
+  {
+    "id": "network_google_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"google.com\" || context.domain == \"www.google.com\" || context.domain == \"www.google.co.in\" || context.domain == \"generativelanguage.googleapis.com\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_wikipedia_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") };"
+  },
+  {
+    "id": "network_wikipedia_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "postgres_researcher_read_employees",
+    "content": "permit (principal is Agent, action == Action::\"SELECT\", resource == Table::\"public.employees\") when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "postgres_writer_manage_reports",
+    "content": "permit (principal is Agent, action in [Action::\"SELECT\", Action::\"INSERT\", Action::\"UPDATE\"], resource == Table::\"public.reports\") when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "postgres_researcher_deny_mutations",
+    "content": "forbid (principal is Agent, action in [Action::\"INSERT\", Action::\"UPDATE\", Action::\"DELETE\", Action::\"TRUNCATE\"], resource is Table) when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "postgres_writer_deny_employees",
+    "content": "forbid (principal is Agent, action, resource == Table::\"public.employees\") when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "postgres_researcher_deny_reports",
+    "content": "forbid (principal is Agent, action, resource == Table::\"public.reports\") when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "postgres_collaboration_deny_payroll",
+    "content": "forbid (principal is Agent, action, resource == Table::\"public.payroll\") when { principal has role && (principal.role == \"research_analyst\" || principal.role == \"report_writer\") };"
+  },
+  {
+    "id": "postgres_alice_read_employees",
+    "content": "permit (principal == User::\"alice\", action == Action::\"SELECT\", resource == Table::\"public.employees\");"
+  }
+]

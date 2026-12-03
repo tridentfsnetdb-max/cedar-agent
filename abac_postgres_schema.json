@@ -1,0 +1,1044 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String",
+              "required": false
+            },
+            "department": {
+              "type": "String",
+              "required": false
+            },
+            "course_scope": {
+              "type": "String",
+              "required": false
+            },
+            "id": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": []
+      },
+      "Resource": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "type": {
+              "type": "String",
+              "required": false
+            },
+            "course": {
+              "type": "String",
+              "required": false
+            },
+            "sensitivity": {
+              "type": "String",
+              "required": false
+            },
+            "path": {
+              "type": "String",
+              "required": false
+            },
+            "id": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Resource"
+        ]
+      },
+      "User": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "department": {
+              "type": "String",
+              "required": false
+            },
+            "role": {
+              "type": "String",
+              "required": false
+            },
+            "clearance_level": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Role",
+          "Group"
+        ]
+      },
+      "Role": {
+        "memberOfTypes": []
+      },
+      "Group": {
+        "memberOfTypes": []
+      },
+      "Table": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Database",
+          "TableGroup",
+          "Schema"
+        ]
+      },
+      "Database": {
+        "memberOfTypes": []
+      },
+      "TableGroup": {
+        "memberOfTypes": []
+      },
+      "ActionGroup": {
+        "memberOfTypes": []
+      },
+      "Schema": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Database"
+        ]
+      },
+      "Column": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Table",
+          "Schema",
+          "Database"
+        ]
+      },
+      "Routine": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Schema",
+          "Database"
+        ]
+      },
+      "Type": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": [
+          "Schema",
+          "Database"
+        ]
+      },
+      "Object": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "database": {
+              "type": "String",
+              "required": false
+            },
+            "classification": {
+              "type": "String",
+              "required": false
+            }
+          }
+        },
+        "memberOfTypes": []
+      }
+    },
+    "actions": {
+      "read": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "write": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "search": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "execute": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "resolve": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "domain": {
+                "type": "String",
+                "required": false
+              },
+              "direction": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "connect": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "domain": {
+                "type": "String",
+                "required": false
+              },
+              "destination_ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              },
+              "destination_port": {
+                "type": "Long",
+                "required": false
+              },
+              "protocol": {
+                "type": "String",
+                "required": false
+              },
+              "direction": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "Select": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Insert": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Update": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Delete": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Create": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Drop": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Alter": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "Execute": {
+        "appliesTo": {
+          "principalTypes": [
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Database"
+          ]
+        }
+      },
+      "SELECT": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "INSERT": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "UPDATE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DELETE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "TRUNCATE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "REFERENCES": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "TRIGGER": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "EXECUTE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "USAGE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "CREATE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "CREATE_TEMP": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "CONNECT": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "SET": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "ALTER_SYSTEM": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "MAINTAIN": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent",
+            "User",
+            "Role"
+          ],
+          "resourceTypes": [
+            "Table",
+            "Column",
+            "Schema",
+            "Database",
+            "Routine",
+            "Type",
+            "Object",
+            "User"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
